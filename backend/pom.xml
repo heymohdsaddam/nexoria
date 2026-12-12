@@ -49,6 +49,16 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-data-jpa</artifactId>
     </dependency>
+
+    <!--    <dependency>-->
+    <!--      <groupId>org.springframework.boot</groupId>-->
+    <!--      <artifactId>spring-boot-starter-flyway</artifactId>-->
+    <!--    </dependency>-->
+
+    <!--    <dependency>-->
+    <!--      <groupId>org.flywaydb</groupId>-->
+    <!--      <artifactId>flyway-database-postgresql</artifactId>-->
+    <!--    </dependency>-->
     <dependency>
       <groupId>org.springframework.ai</groupId>
       <artifactId>spring-ai-starter-model-google-genai</artifactId>
@@ -97,6 +107,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
         <configuration>
+          <jvmArguments>-Duser.timezone=UTC</jvmArguments>
           <excludes>
             <exclude>
               <groupId>org.projectlombok</groupId>
@@ -107,4 +118,5 @@
       </plugin>
     </plugins>
   </build>
+
 </project>
