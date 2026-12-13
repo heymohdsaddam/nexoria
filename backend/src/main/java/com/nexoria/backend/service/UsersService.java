@@ -2,23 +2,21 @@ package com.nexoria.backend.service;
 
 import com.nexoria.backend.entity.Users;
 import com.nexoria.backend.repository.UsersRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.encrypt.TextEncryptor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class UsersService {
   private final UsersRepository repo;
   private final EncryptionService encryptor;
 
-  @Transactional
+  @Transactional(readOnly = true)
   public Users requiredById(UUID id) {
-    return repo.findById(id).
-        orElseThrow(() -> new IllegalArgumentException("User not found"));
+    return repo.findById(id).orElseThrow(() -> new IllegalArgumentException("User not found"));
   }
 
   public String decryptAccessToken(Users users) {
@@ -26,8 +24,7 @@ public class UserService {
   }
 
   private static Long toLong(Object value) {
-    if (value instanceof Number number)
-      return number.longValue();
+    if (value instanceof Number number) return number.longValue();
     return Long.parseLong(String.valueOf(value));
   }
 
