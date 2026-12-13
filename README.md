@@ -2,7 +2,7 @@
 
 ### RAG-Based Codebase Intelligence Platform
 
-![Java](https://img.shields.io/badge/Java-21-orange)
+![Java](https://img.shields.io/badge/Java-25-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-Backend-6DB33F)
 ![Spring AI](https://img.shields.io/badge/Spring%20AI-RAG-6DB33F)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
@@ -84,7 +84,7 @@ Nexoria aims to address these challenges by providing:
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Java 21 |
+| Programming Language | Java 25 |
 | Backend | Spring Boot |
 | AI Framework | Spring AI |
 | LLM | Google Gemini |
@@ -193,7 +193,7 @@ Developers will be able to ask questions such as:
 
 ### Prerequisites
 
-- Java 21 or later
+- Java 25 or later
 - Maven
 - Git
 - PostgreSQL with pgvector
