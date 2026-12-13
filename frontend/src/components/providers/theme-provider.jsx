@@ -1,45 +1,49 @@
-import { createContext, useEffect, useState } from "react";
-
-const initialState = {
-  theme: "system",
-  setTheme: () => null,
-};
-
-const ThemeProviderContext = createContext(initialState);
+import { useEffect, useState } from "react";
+import { ThemeProviderContext } from "@/hooks/use-theme";
 
 export function ThemeProvider({
   children,
   defaultTheme = "system",
-  storageKey = "vite-ui-theme",
+  storageKey = "nexoria-theme",
   ...props
 }) {
   const [theme, setTheme] = useState(
-    () => localStorage.getItem(storageKey) || defaultTheme,
+    () =>
+      localStorage.getItem(storageKey) ||
+      (storageKey === "nexoria-theme" &&
+        localStorage.getItem("vite-ui-theme")) ||
+      defaultTheme,
   );
 
   useEffect(() => {
     const root = window.document.documentElement;
-
     root.classList.remove("light", "dark");
 
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-
-      root.classList.add(systemTheme);
+    if (theme !== "system") {
+      root.classList.add(theme);
+      root.style.colorScheme = theme;
       return;
     }
 
-    root.classList.add(theme);
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const applySystemTheme = () => {
+      const resolvedTheme = systemTheme.matches ? "dark" : "light";
+      root.classList.remove("light", "dark");
+      root.classList.add(resolvedTheme);
+      root.style.colorScheme = resolvedTheme;
+    };
+
+    applySystemTheme();
+    systemTheme.addEventListener("change", applySystemTheme);
+
+    return () => systemTheme.removeEventListener("change", applySystemTheme);
   }, [theme]);
 
   const value = {
     theme,
-    setTheme: (theme) => {
-      localStorage.setItem(storageKey, theme);
-      setTheme(theme);
+    setTheme: (nextTheme) => {
+      localStorage.setItem(storageKey, nextTheme);
+      setTheme(nextTheme);
     },
   };
 
