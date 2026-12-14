@@ -1,4 +1,4 @@
-package com.nexoria.backend.service;
+package com.nexoria.backend.services;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.encrypt.BytesEncryptor;
