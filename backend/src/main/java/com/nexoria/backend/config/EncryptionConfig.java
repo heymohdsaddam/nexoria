@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.encrypt.AesGcmBytesEncryptor;
 import org.springframework.security.crypto.encrypt.BytesEncryptor;
 
-@Configuration
+@Configuration(proxyBeanMethods = false)
 public class EncryptionConfig {
 
   @Bean

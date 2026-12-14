@@ -2,10 +2,12 @@ package com.nexoria.backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 import java.util.TimeZone;
 
 @SpringBootApplication
+@ConfigurationPropertiesScan
 public class BackendApplication {
   static void main(String[] args) {
     TimeZone.setDefault(TimeZone.getTimeZone("Asia/Kolkata"));
