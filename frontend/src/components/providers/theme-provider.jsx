@@ -1,54 +1,73 @@
 import { useEffect, useState } from "react";
+
 import { ThemeProviderContext } from "@/hooks/use-theme";
+
+const VALID_THEMES = ["light", "dark", "system"];
+const SYSTEM_THEME_QUERY = "(prefers-color-scheme: dark)";
 
 export function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "nexoria-theme",
-  ...props
 }) {
-  const [theme, setTheme] = useState(
-    () =>
-      localStorage.getItem(storageKey) ||
-      (storageKey === "nexoria-theme" &&
-        localStorage.getItem("vite-ui-theme")) ||
-      defaultTheme,
+  // Restore the saved theme preference
+  const [theme, setThemeState] = useState(() => {
+    const savedTheme = localStorage.getItem(storageKey);
+
+    return VALID_THEMES.includes(savedTheme) ? savedTheme : defaultTheme;
+  });
+
+  // Detect the operating system theme
+  const [systemTheme, setSystemTheme] = useState(() =>
+    window.matchMedia(SYSTEM_THEME_QUERY).matches ? "dark" : "light",
   );
 
-  useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove("light", "dark");
+  const resolvedTheme = theme === "system" ? systemTheme : theme;
 
-    if (theme !== "system") {
-      root.classList.add(theme);
-      root.style.colorScheme = theme;
+  // Listen for system theme changes
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(SYSTEM_THEME_QUERY);
+
+    const updateSystemTheme = () => {
+      setSystemTheme(mediaQuery.matches ? "dark" : "light");
+    };
+
+    updateSystemTheme();
+
+    mediaQuery.addEventListener("change", updateSystemTheme);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateSystemTheme);
+    };
+  }, []);
+
+  // Apply the resolved theme to the HTML document
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.classList.remove("light", "dark");
+    root.classList.add(resolvedTheme);
+    root.style.colorScheme = resolvedTheme;
+  }, [resolvedTheme]);
+
+  // Validate, persist and update the theme
+  const setTheme = (nextTheme) => {
+    if (!VALID_THEMES.includes(nextTheme)) {
       return;
     }
 
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const applySystemTheme = () => {
-      const resolvedTheme = systemTheme.matches ? "dark" : "light";
-      root.classList.remove("light", "dark");
-      root.classList.add(resolvedTheme);
-      root.style.colorScheme = resolvedTheme;
-    };
-
-    applySystemTheme();
-    systemTheme.addEventListener("change", applySystemTheme);
-
-    return () => systemTheme.removeEventListener("change", applySystemTheme);
-  }, [theme]);
-
-  const value = {
-    theme,
-    setTheme: (nextTheme) => {
-      localStorage.setItem(storageKey, nextTheme);
-      setTheme(nextTheme);
-    },
+    localStorage.setItem(storageKey, nextTheme);
+    setThemeState(nextTheme);
   };
 
   return (
-    <ThemeProviderContext.Provider {...props} value={value}>
+    <ThemeProviderContext.Provider
+      value={{
+        theme,
+        resolvedTheme,
+        setTheme,
+      }}
+    >
       {children}
     </ThemeProviderContext.Provider>
   );
