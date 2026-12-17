@@ -9,6 +9,20 @@
       content="Connect GitHub, explore your repositories, and understand your codebase with Nexoria AI."
     />
     <title>Nexoria</title>
+    <script>
+      const savedTheme = localStorage.getItem("nexoria-theme");
+      const theme = ["light", "dark", "system"].includes(savedTheme)
+        ? savedTheme
+        : "dark";
+      const resolvedTheme =
+        theme === "system"
+          ? window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : theme;
+      document.documentElement.classList.add(resolvedTheme);
+      document.documentElement.style.colorScheme = resolvedTheme;
+    </script>
   </head>
   <body>
     <div id="root"></div>

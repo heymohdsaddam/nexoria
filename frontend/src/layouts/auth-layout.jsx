@@ -7,7 +7,7 @@ export default function AuthLayout() {
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-background text-foreground">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_43%,color-mix(in_oklch,var(--brand-indigo)_10%,transparent),transparent_58%)] dark:bg-[radial-gradient(ellipse_at_50%_43%,color-mix(in_oklch,var(--brand-indigo)_12%,transparent),transparent_58%)]"
+        className="theme-hero-background pointer-events-none absolute inset-0"
       />
       <AuthHeader />
       <main className="relative flex flex-1 flex-col">

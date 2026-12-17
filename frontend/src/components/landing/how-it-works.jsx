@@ -35,7 +35,7 @@ export default function HowItWorks() {
           {steps.map(({ number, title, description, icon: Icon }, index) => (
             <li key={number} className="relative">
               {index < steps.length - 1 && <div aria-hidden="true" className="absolute left-12 top-6 hidden h-px w-[calc(100%-2rem)] border-t border-dashed border-primary/30 md:block" />}
-              <div className="relative flex h-full gap-4 rounded-2xl border border-border/80 bg-card p-5 sm:p-6">
+              <div className="theme-card-shadow theme-glow-border relative flex h-full gap-4 rounded-xl border border-border bg-card p-5 sm:p-6">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/5 text-primary"><Icon className="size-5" aria-hidden="true" /></div>
                 <div>
                   <p className="text-xs font-semibold tracking-widest text-primary">STEP {number}</p>

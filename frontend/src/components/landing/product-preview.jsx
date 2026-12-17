@@ -25,8 +25,8 @@ const files = [
 export default function ProductPreview() {
   return (
     <div className="relative mx-auto w-full max-w-[650px]">
-      <div aria-hidden="true" className="absolute -inset-8 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,var(--brand-indigo)_0%,transparent_68%)] opacity-15 blur-2xl dark:opacity-20" />
-      <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card shadow-2xl shadow-slate-950/10 dark:shadow-black/30">
+      <div aria-hidden="true" className="theme-hero-background absolute -inset-8 rounded-[2rem] blur-2xl" />
+      <div className="theme-card-shadow theme-glow-border relative overflow-hidden rounded-xl border border-border bg-card">
         <div className="flex items-center justify-between gap-3 border-b border-border/80 px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground">
@@ -37,8 +37,8 @@ export default function ProductPreview() {
               <p className="text-[11px] text-muted-foreground">Repository workspace</p>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
+          <div className="flex shrink-0 items-center gap-2 rounded-full border border-success/20 bg-success/10 px-2.5 py-1 text-[10px] font-medium text-success">
+            <span className="size-1.5 rounded-full bg-success" />
             Indexed · demo
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function ProductPreview() {
                   {file.kind === "folder" ? (
                     <>
                       <ChevronDown className="size-3 shrink-0" aria-hidden="true" />
-                      <Folder className="size-3 shrink-0 text-amber-500" aria-hidden="true" />
+                      <Folder className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
                     </>
                   ) : (
                     <FileCode2 className={`size-3 shrink-0 ${file.active ? "text-primary" : ""}`} aria-hidden="true" />
@@ -89,12 +89,12 @@ export default function ProductPreview() {
                   <div className="text-[11px] leading-relaxed text-foreground/90 sm:text-xs">
                     GitHub OAuth handles sign-in. Spring Security redirects users to GitHub, then the callback creates a session for the authenticated account.
                   </div>
-                  <div className="overflow-hidden rounded-lg border border-border/80 bg-muted/50">
+                  <div className="overflow-hidden rounded-lg border border-border bg-code">
                     <div className="flex items-center justify-between border-b border-border/70 px-2.5 py-1.5">
                       <span className="text-[9px] font-medium text-muted-foreground">SecurityConfig.java</span>
                       <span className="text-[9px] text-muted-foreground">Java</span>
                     </div>
-                    <pre className="overflow-x-auto px-2.5 py-2 text-[9px] leading-relaxed sm:text-[10px]"><code><span className="text-violet-600 dark:text-violet-300">http</span><span className="text-foreground">.</span><span className="text-sky-700 dark:text-sky-300">oauth2Login</span><span className="text-foreground">(</span>{'\n'}<span className="text-foreground">  </span><span className="text-violet-600 dark:text-violet-300">oauth</span><span className="text-foreground"> -&gt; </span><span className="text-violet-600 dark:text-violet-300">oauth</span><span className="text-foreground">.</span><span className="text-sky-700 dark:text-sky-300">successHandler</span><span className="text-foreground">(handler)</span>{'\n'}<span className="text-foreground">);</span></code></pre>
+                    <pre className="overflow-x-auto px-2.5 py-2 text-[9px] leading-relaxed sm:text-[10px]"><code><span className="text-accent-foreground">http</span><span className="text-foreground">.</span><span className="text-info">oauth2Login</span><span className="text-foreground">(</span>{'\n'}<span className="text-foreground">  </span><span className="text-accent-foreground">oauth</span><span className="text-foreground"> -&gt; </span><span className="text-accent-foreground">oauth</span><span className="text-foreground">.</span><span className="text-info">successHandler</span><span className="text-foreground">(handler)</span>{'\n'}<span className="text-foreground">);</span></code></pre>
                   </div>
                   <div className="flex flex-wrap gap-1.5" aria-label="Illustrative source citations">
                     <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-1 text-[9px] text-muted-foreground">
@@ -123,7 +123,7 @@ export default function ProductPreview() {
       <div className="absolute -bottom-4 left-4 hidden items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-[11px] shadow-lg sm:flex">
         <span className="flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Sparkles className="size-3.5" aria-hidden="true" /></span>
         <span className="font-medium">Grounded in your code</span>
-        <Check className="size-3.5 text-emerald-500" aria-hidden="true" />
+        <Check className="size-3.5 text-success" aria-hidden="true" />
       </div>
     </div>
   );

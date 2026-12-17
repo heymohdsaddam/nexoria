@@ -10,7 +10,7 @@ export function NexoriaIcon({
   const gradientId = `nexoria-gradient-${useId().replace(/:/g, "")}`;
   const mono = variant === "mono";
 
-  const background = mono ? "currentColor" : "#111827";
+  const background = mono ? "currentColor" : "var(--sidebar)";
   const foreground = mono ? "var(--background)" : `url(#${gradientId})`;
 
   return (
@@ -32,9 +32,9 @@ export function NexoriaIcon({
             y2="12"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#818CF8" />
-            <stop offset=".55" stopColor="#A5B4FC" />
-            <stop offset="1" stopColor="#67E8F9" />
+            <stop stopColor="var(--primary)" />
+            <stop offset=".55" stopColor="var(--accent-foreground)" />
+            <stop offset="1" stopColor="var(--primary-hover)" />
           </linearGradient>
         </defs>
       )}
@@ -46,7 +46,7 @@ export function NexoriaIcon({
         height="62"
         rx="16"
         fill={background}
-        stroke={mono ? "none" : "#343E54"}
+        stroke={mono ? "none" : "var(--border)"}
       />
 
       <path
@@ -61,21 +61,21 @@ export function NexoriaIcon({
         cx="18"
         cy="18"
         r="4.5"
-        fill={mono ? "var(--background)" : "#A5B4FC"}
+        fill={mono ? "var(--background)" : "var(--primary)"}
       />
 
       <circle
         cx="46"
         cy="18"
         r="4.5"
-        fill={mono ? "var(--background)" : "#67E8F9"}
+        fill={mono ? "var(--background)" : "var(--accent-foreground)"}
       />
 
       <circle
         cx="46"
         cy="46"
         r="4.5"
-        fill={mono ? "var(--background)" : "#818CF8"}
+        fill={mono ? "var(--background)" : "var(--primary-hover)"}
       />
     </svg>
   );
