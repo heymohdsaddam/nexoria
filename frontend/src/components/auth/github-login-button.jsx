@@ -22,7 +22,7 @@ export default function GithubLoginButton({
 
   return (
     <Button
-      className={`h-12 justify-between rounded-xl bg-foreground px-4 font-semibold text-background transition-colors hover:bg-foreground/90 active:bg-foreground/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card ${className}`}
+      className={`theme-primary-glow h-12 justify-between rounded-full bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-hover/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card ${className}`}
       onClick={startLogin}
       disabled={isLoading}
       aria-busy={isLoading}

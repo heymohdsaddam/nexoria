@@ -63,7 +63,7 @@ export default function FeaturesSection() {
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-12">
           {features.map(({ title, description, icon: Icon, detail, size }) => (
-            <article key={title} className={`group relative flex min-h-56 flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-6 transition-colors hover:border-primary/30 motion-reduce:transition-none ${size}`}>
+            <article key={title} className={`theme-card-shadow theme-hover-shadow theme-glow-border group relative flex min-h-56 flex-col overflow-hidden rounded-xl border border-border bg-card p-6 transition-colors ${size}`}>
               <div className="pointer-events-none absolute -right-10 -top-12 size-36 rounded-full bg-primary/5 blur-2xl transition-opacity motion-reduce:transition-none group-hover:opacity-100" />
               <div className="relative flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/5 text-primary">
                 <Icon className="size-5" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -9,12 +9,19 @@ import {
 import { useTheme } from "@/hooks/use-theme";
 
 export function ModeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
-  const isDark = resolvedTheme === "dark";
-  const nextTheme = isDark ? "light" : "dark";
-  const label = `Switch to ${nextTheme} mode`;
-  const Icon = isDark ? Sun : Moon;
+  const themeOrder = ["light", "dark", "system"];
+  const currentTheme = theme ?? "system";
+  const nextTheme =
+    themeOrder[(themeOrder.indexOf(currentTheme) + 1) % themeOrder.length];
+  const label = `Theme: ${currentTheme}. Switch to ${nextTheme}`;
+  const Icon =
+    currentTheme === "light"
+      ? Sun
+      : currentTheme === "dark"
+        ? Moon
+        : Monitor;
 
   return (
     <Tooltip>
@@ -25,12 +32,12 @@ export function ModeToggle() {
             variant="ghost"
             size="icon"
             className="size-10 rounded-full"
-            aria-label={label}
+            aria-label={`Switch to ${nextTheme} theme`}
             onClick={() => setTheme(nextTheme)}
           >
             <Icon
-              key={resolvedTheme}
-              className="size-5 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-75 motion-safe:duration-200"
+              key={currentTheme}
+              className="size-5 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-200"
               aria-hidden="true"
             />
           </Button>
