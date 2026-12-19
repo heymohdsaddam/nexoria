@@ -2,7 +2,6 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/ai-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -22,6 +21,14 @@
           : theme;
       document.documentElement.classList.add(resolvedTheme);
       document.documentElement.style.colorScheme = resolvedTheme;
+
+      const favicon = document.createElement("link");
+      favicon.id = "nexoria-favicon";
+      favicon.rel = "icon";
+      favicon.type = "image/svg+xml";
+      favicon.sizes = "any";
+      favicon.href = `/favicon-${resolvedTheme}.svg`;
+      document.head.append(favicon);
     </script>
   </head>
   <body>

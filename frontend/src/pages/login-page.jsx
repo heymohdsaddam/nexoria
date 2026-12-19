@@ -1,6 +1,6 @@
+import { ArrowLeft, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
-import { ArrowLeft, LoaderCircle } from "lucide-react";
 
 import LoginCard from "@/components/auth/login-card";
 import { BrandMark } from "@/components/common/brand-mark";
@@ -30,9 +30,15 @@ export default function LoginPage() {
 
   if (isPending) {
     return (
-      <section className="flex flex-1 items-center justify-center px-6 py-10" aria-live="polite">
+      <section
+        className="flex flex-1 items-center justify-center px-6 py-10"
+        aria-live="polite"
+      >
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          <LoaderCircle
+            className="size-4 animate-spin motion-reduce:animate-none"
+            aria-hidden="true"
+          />
           Checking your session…
         </div>
       </section>
@@ -47,17 +53,13 @@ export default function LoginPage() {
 
   return (
     <section className="flex flex-1 items-center justify-center px-5 py-8 sm:px-6 sm:py-10">
-      <div className="w-full max-w-[420px]">
+      <div className="w-full max-w-105">
         <div className="mb-7 text-center sm:mb-8">
           <div className="relative mx-auto mb-6 grid size-20 place-items-center">
-            <span
-              aria-hidden="true"
-              className="absolute inset-1 rounded-[1.4rem] bg-primary/20 blur-xl"
-            />
             <BrandMark
               iconOnly
               className="relative"
-              iconClassName="size-[76px] rounded-[1.25rem] shadow-lg shadow-primary/10"
+              iconClassName="size-[76px] rounded-[1.25rem]"
             />
           </div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
@@ -75,11 +77,7 @@ export default function LoginPage() {
           error={error}
           isLoading={isRedirecting}
           onLogin={startLogin}
-          onRetry={
-            isError
-              ? refetch
-              : retryOAuth
-          }
+          onRetry={isError ? refetch : retryOAuth}
         />
 
         <div className="mt-6 text-center">
