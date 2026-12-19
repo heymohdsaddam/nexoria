@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router";
 import {
   ArrowRight,
   ExternalLink,
@@ -8,6 +7,7 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
+import { useNavigate } from "react-router";
 
 import { IndexErrorAlert } from "@/components/dashboard/index-error-alert";
 import { LanguageBadge } from "@/components/dashboard/language-badge";
@@ -43,18 +43,18 @@ export function RepoCard({ repo }) {
   return (
     <article
       className={cn(
-        "surface-interactive theme-card-shadow group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card",
-        isFailed
-          ? "border-destructive/30 bg-destructive/2"
-          : "border-border",
+        "surface-interactive theme-card-shadow group flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card",
+        isFailed ? "border-destructive/30 bg-destructive/2" : "border-border",
       )}
     >
-      <div className="border-b border-border p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-start gap-3">
+      <div className="border-b border-border p-5">
+        <div className="flex items-start justify-between gap-1.5">
+          <div className="flex min-w-0 items-start gap-1.5">
             <LanguageBadge language={repo.language} showLabel={false} />
             <div className="min-w-0">
-              <p className="truncate text-xs text-muted-foreground">{repo.owner}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {repo.owner}
+              </p>
               <h3 className="truncate font-medium">{repo.name}</h3>
             </div>
           </div>
@@ -62,14 +62,16 @@ export function RepoCard({ repo }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col gap-2 px-6 py-3">
         {!isFailed && (
           <p className="line-clamp-2 min-h-10 text-sm text-muted-foreground">
             {repo.description || "No description provided."}
           </p>
         )}
         {isFailed && repo.description && (
-          <p className="line-clamp-1 text-sm text-muted-foreground">{repo.description}</p>
+          <p className="line-clamp-1 text-sm text-muted-foreground">
+            {repo.description}
+          </p>
         )}
 
         <div className="flex flex-wrap items-center gap-2">
@@ -83,13 +85,25 @@ export function RepoCard({ repo }) {
           </span>
           {repo.language && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2 py-0.5 text-xs">
-              <LanguageIcon language={repo.language} size="sm" className="size-5 rounded-md" />
+              <LanguageIcon
+                language={repo.language}
+                size="sm"
+                className="size-5 rounded-md"
+              />
               {repo.language}
             </span>
           )}
           {repo.chunkCount > 0 && (
-            <span className={cn("rounded-full border border-border/70 px-2 py-0.5 text-xs", isFailed ? "border-destructive/20 text-destructive/80" : "text-muted-foreground")}>
-              {repo.chunkCount.toLocaleString()} chunks{isFailed ? " indexed" : ""}
+            <span
+              className={cn(
+                "rounded-full border border-border/70 px-2 py-0.5 text-xs",
+                isFailed
+                  ? "border-destructive/20 text-destructive/80"
+                  : "text-muted-foreground",
+              )}
+            >
+              {repo.chunkCount.toLocaleString()} chunks
+              {isFailed ? " indexed" : ""}
             </span>
           )}
         </div>
@@ -98,20 +112,30 @@ export function RepoCard({ repo }) {
           <div className="space-y-2 rounded-lg border border-border bg-muted/30 p-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Indexing…</span>
-              <span>{repo.filesProcessed}/{repo.filesTotal || "?"}</span>
+              <span>
+                {repo.filesProcessed}/{repo.filesTotal || "?"}
+              </span>
             </div>
             <Progress value={progress || 8} />
           </div>
         )}
-        {isFailed && repo.errorMessage && <IndexErrorAlert message={repo.errorMessage} />}
+        {isFailed && repo.errorMessage && (
+          <IndexErrorAlert message={repo.errorMessage} />
+        )}
       </div>
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-border p-4">
         {repo.htmlUrl ? (
-          <Button variant="ghost" size="sm" render={<a href={repo.htmlUrl} target="_blank" rel="noreferrer" />}>
+          <Button
+            variant="ghost"
+            size="sm"
+            render={<a href={repo.htmlUrl} target="_blank" rel="noreferrer" />}
+          >
             <ExternalLink data-icon="inline-start" /> GitHub
           </Button>
-        ) : <span />}
+        ) : (
+          <span />
+        )}
         <div className="flex gap-2">
           {repo.indexStatus === "READY" && (
             <Button variant="secondary" size="sm" onClick={openChat}>
@@ -121,18 +145,29 @@ export function RepoCard({ repo }) {
           <Button
             size="sm"
             variant={isFailed ? "outline" : "default"}
-            className={cn(isFailed && "border-destructive/30 text-destructive hover:bg-destructive/10")}
+            className={cn(
+              isFailed &&
+                "border-destructive/30 text-destructive hover:bg-destructive/10",
+            )}
             disabled={isIndexing}
             onClick={handlePrimary}
           >
             {isIndexing ? (
-              <><Spinner data-icon="inline-start" /> Indexing</>
+              <>
+                <Spinner data-icon="inline-start" /> Indexing
+              </>
             ) : repo.indexStatus === "READY" ? (
-              <>Open <ArrowRight data-icon="inline-end" /></>
+              <>
+                Open <ArrowRight data-icon="inline-end" />
+              </>
             ) : isFailed ? (
-              <><RotateCcw data-icon="inline-start" /> Retry</>
+              <>
+                <RotateCcw data-icon="inline-start" /> Retry
+              </>
             ) : (
-              <><Sparkles data-icon="inline-start" /> Index</>
+              <>
+                <Sparkles data-icon="inline-start" /> Index
+              </>
             )}
           </Button>
         </div>

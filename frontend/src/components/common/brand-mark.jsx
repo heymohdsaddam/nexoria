@@ -6,7 +6,6 @@ export function BrandMark({
   iconClassName,
   textClassName,
   iconOnly = false,
-  variant = "color",
   ...props
 }) {
   return (
@@ -14,7 +13,7 @@ export function BrandMark({
       className={cn("inline-flex items-center gap-2.5", className)}
       {...props}
     >
-      <NexoriaIcon variant={variant} className={cn("size-10", iconClassName)} />
+      <NexoriaIcon className={cn("size-10", iconClassName)} />
 
       {iconOnly ? (
         <span className="sr-only">Nexoria</span>

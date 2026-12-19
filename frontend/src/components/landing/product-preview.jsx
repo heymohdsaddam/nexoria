@@ -1,3 +1,4 @@
+import { GithubLogoIcon } from "@phosphor-icons/react";
 import {
   ArrowUp,
   Check,
@@ -8,7 +9,6 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { GithubLogoIcon } from "@phosphor-icons/react";
 
 import { NexoriaIcon } from "@/components/icons/nexoria-icon";
 
@@ -24,8 +24,7 @@ const files = [
 
 export default function ProductPreview() {
   return (
-    <div className="relative mx-auto w-full max-w-[650px]">
-      <div aria-hidden="true" className="theme-hero-background absolute -inset-8 rounded-[2rem] blur-2xl" />
+    <div className="relative mx-auto w-full max-w-162.5">
       <div className="theme-card-shadow theme-glow-border relative overflow-hidden rounded-xl border border-border bg-card">
         <div className="flex items-center justify-between gap-3 border-b border-border/80 px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
@@ -33,8 +32,12 @@ export default function ProductPreview() {
               <GithubLogoIcon className="size-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">acme / storefront-api</p>
-              <p className="text-[11px] text-muted-foreground">Repository workspace</p>
+              <p className="truncate text-sm font-semibold">
+                acme / storefront-api
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                Repository workspace
+              </p>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2 rounded-full border border-success/20 bg-success/10 px-2.5 py-1 text-[10px] font-medium text-success">
@@ -43,10 +46,14 @@ export default function ProductPreview() {
           </div>
         </div>
 
-        <div className="grid min-h-[350px] grid-cols-[132px_minmax(0,1fr)] sm:grid-cols-[190px_minmax(0,1fr)]">
-          <aside className="border-r border-border/80 bg-muted/25 px-2 py-4 sm:px-3" aria-label="Illustrative repository file explorer">
+        <div className="grid min-h-87.5 grid-cols-[132px_minmax(0,1fr)] sm:grid-cols-[190px_minmax(0,1fr)]">
+          <aside
+            className="border-r border-border/80 bg-muted/25 px-2 py-4 sm:px-3"
+            aria-label="Illustrative repository file explorer"
+          >
             <div className="mb-3 flex items-center justify-between px-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              Explorer <MoreHorizontal className="size-3.5" aria-hidden="true" />
+              Explorer{" "}
+              <MoreHorizontal className="size-3.5" aria-hidden="true" />
             </div>
             <div className="space-y-0.5">
               {files.map((file) => (
@@ -57,11 +64,20 @@ export default function ProductPreview() {
                 >
                   {file.kind === "folder" ? (
                     <>
-                      <ChevronDown className="size-3 shrink-0" aria-hidden="true" />
-                      <Folder className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <ChevronDown
+                        className="size-3 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <Folder
+                        className="size-3 shrink-0 text-muted-foreground"
+                        aria-hidden="true"
+                      />
                     </>
                   ) : (
-                    <FileCode2 className={`size-3 shrink-0 ${file.active ? "text-primary" : ""}`} aria-hidden="true" />
+                    <FileCode2
+                      className={`size-3 shrink-0 ${file.active ? "text-primary" : ""}`}
+                      aria-hidden="true"
+                    />
                   )}
                   <span className="truncate">{file.name}</span>
                 </div>
@@ -75,7 +91,10 @@ export default function ProductPreview() {
                 <Search className="size-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">Ask about this repository</span>
               </div>
-              <MoreHorizontal className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <MoreHorizontal
+                className="size-4 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
             </div>
 
             <div className="flex flex-1 flex-col gap-3 px-3 py-4 sm:gap-4 sm:px-4">
@@ -87,21 +106,49 @@ export default function ProductPreview() {
                 <NexoriaIcon className="mt-0.5 size-6 shrink-0 rounded-md" />
                 <div className="min-w-0 space-y-2.5">
                   <div className="text-[11px] leading-relaxed text-foreground/90 sm:text-xs">
-                    GitHub OAuth handles sign-in. Spring Security redirects users to GitHub, then the callback creates a session for the authenticated account.
+                    GitHub OAuth handles sign-in. Spring Security redirects
+                    users to GitHub, then the callback creates a session for the
+                    authenticated account.
                   </div>
                   <div className="overflow-hidden rounded-lg border border-border bg-code">
                     <div className="flex items-center justify-between border-b border-border/70 px-2.5 py-1.5">
-                      <span className="text-[9px] font-medium text-muted-foreground">SecurityConfig.java</span>
-                      <span className="text-[9px] text-muted-foreground">Java</span>
+                      <span className="text-[9px] font-medium text-muted-foreground">
+                        SecurityConfig.java
+                      </span>
+                      <span className="text-[9px] text-muted-foreground">
+                        Java
+                      </span>
                     </div>
-                    <pre className="overflow-x-auto px-2.5 py-2 text-[9px] leading-relaxed sm:text-[10px]"><code><span className="text-accent-foreground">http</span><span className="text-foreground">.</span><span className="text-info">oauth2Login</span><span className="text-foreground">(</span>{'\n'}<span className="text-foreground">  </span><span className="text-accent-foreground">oauth</span><span className="text-foreground"> -&gt; </span><span className="text-accent-foreground">oauth</span><span className="text-foreground">.</span><span className="text-info">successHandler</span><span className="text-foreground">(handler)</span>{'\n'}<span className="text-foreground">);</span></code></pre>
+                    <pre className="overflow-x-auto px-2.5 py-2 text-[9px] leading-relaxed sm:text-[10px]">
+                      <code>
+                        <span className="text-accent-foreground">http</span>
+                        <span className="text-foreground">.</span>
+                        <span className="text-info">oauth2Login</span>
+                        <span className="text-foreground">(</span>
+                        {"\n"}
+                        <span className="text-foreground"> </span>
+                        <span className="text-accent-foreground">oauth</span>
+                        <span className="text-foreground"> -&gt; </span>
+                        <span className="text-accent-foreground">oauth</span>
+                        <span className="text-foreground">.</span>
+                        <span className="text-info">successHandler</span>
+                        <span className="text-foreground">(handler)</span>
+                        {"\n"}
+                        <span className="text-foreground">);</span>
+                      </code>
+                    </pre>
                   </div>
-                  <div className="flex flex-wrap gap-1.5" aria-label="Illustrative source citations">
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    aria-label="Illustrative source citations"
+                  >
                     <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-1 text-[9px] text-muted-foreground">
-                      <FileCode2 className="size-3" aria-hidden="true" /> SecurityConfig.java
+                      <FileCode2 className="size-3" aria-hidden="true" />{" "}
+                      SecurityConfig.java
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-1 text-[9px] text-muted-foreground">
-                      <FileCode2 className="size-3" aria-hidden="true" /> OAuthController.java
+                      <FileCode2 className="size-3" aria-hidden="true" />{" "}
+                      OAuthController.java
                     </span>
                   </div>
                 </div>
@@ -110,18 +157,24 @@ export default function ProductPreview() {
 
             <div className="px-3 pb-3 sm:px-4 sm:pb-4">
               <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2.5">
-                <span className="truncate text-[10px] text-muted-foreground">Ask a follow-up question…</span>
+                <span className="truncate text-[10px] text-muted-foreground">
+                  Ask a follow-up question…
+                </span>
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
                   <ArrowUp className="size-3.5" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 text-center text-[9px] text-muted-foreground">Illustrative product preview · sample repository and response</p>
+              <p className="mt-2 text-center text-[9px] text-muted-foreground">
+                Illustrative product preview · sample repository and response
+              </p>
             </div>
           </section>
         </div>
       </div>
       <div className="absolute -bottom-4 left-4 hidden items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-[11px] shadow-lg sm:flex">
-        <span className="flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Sparkles className="size-3.5" aria-hidden="true" /></span>
+        <span className="flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary">
+          <Sparkles className="size-3.5" aria-hidden="true" />
+        </span>
         <span className="font-medium">Grounded in your code</span>
         <Check className="size-3.5 text-success" aria-hidden="true" />
       </div>

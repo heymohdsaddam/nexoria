@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import { ThemeProviderContext } from "@/hooks/use-theme";
 
@@ -42,12 +42,17 @@ export function ThemeProvider({
   }, []);
 
   // Apply the resolved theme to the HTML document
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
 
     root.classList.remove("light", "dark");
     root.classList.add(resolvedTheme);
     root.style.colorScheme = resolvedTheme;
+
+    const favicon = document.getElementById("nexoria-favicon");
+    if (favicon) {
+      favicon.href = `/favicon-${resolvedTheme}.svg`;
+    }
   }, [resolvedTheme]);
 
   // Validate, persist and update the theme

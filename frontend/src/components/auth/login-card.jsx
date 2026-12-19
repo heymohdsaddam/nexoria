@@ -15,11 +15,11 @@ export default function LoginCard({
   isLoading = false,
 }) {
   return (
-    <div className="w-full rounded-2xl border border-border/80 bg-card/90 p-5 shadow-sm shadow-foreground/[0.03] sm:p-6">
+    <div className="theme-card-shadow w-full rounded-2xl border border-border bg-card p-5 sm:p-6">
       {error && (
         <Alert
           variant="destructive"
-          className="mb-5 rounded-xl border-destructive/20 bg-destructive/[0.04] px-3 py-2.5"
+          className="mb-5 rounded-xl border-destructive/20 bg-destructive/4 px-3 py-2.5"
         >
           <AlertCircle aria-hidden="true" />
           <div>
