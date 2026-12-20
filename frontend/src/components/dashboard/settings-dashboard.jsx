@@ -20,7 +20,7 @@ export function SettingsDashboard() {
   const logout = useLogout();
 
   return (
-    <div className="mx-auto flex mt-12 h-full min-h-0 w-full max-w-3xl flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-4 pt-6 scrollbar-gutter:stable md:p-6 md:pt-8">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-4 pt-8 scrollbar-gutter:stable md:p-6 md:pt-10">
       <div>
         <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-primary">
           Account

@@ -6,11 +6,12 @@ import java.util.UUID;
 
 public record UserResponse(
     UUID id,
-    long githubId,
+    Long githubId,
     String githubUsername,
     String displayName,
     String avatarUrl
 ) {
+
   public static UserResponse from(AppUser user) {
     return new UserResponse(
         user.getId(),

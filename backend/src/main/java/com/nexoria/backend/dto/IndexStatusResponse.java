@@ -1,5 +1,6 @@
 package com.nexoria.backend.dto;
 
+
 import com.nexoria.backend.entity.IndexStatus;
 
 import java.time.Instant;

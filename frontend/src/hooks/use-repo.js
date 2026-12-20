@@ -17,6 +17,11 @@ function updateRepoInListCache(queryClient, repo) {
   });
 }
 
+export function updateRepositoryCache(queryClient, repo) {
+  queryClient.setQueryData(queryKeys.repos.detail(repo.id), repo);
+  updateRepoInListCache(queryClient, repo);
+}
+
 export function useRepos() {
   return useQuery({
     queryKey: queryKeys.repos.list(),
@@ -59,8 +64,7 @@ export function useStartIndexing() {
   return useMutation({
     mutationFn: (repoId) => api.startIndex(repoId),
     onSuccess: (repo) => {
-      queryClient.setQueryData(queryKeys.repos.detail(repo.id), repo);
-      updateRepoInListCache(queryClient, repo);
+      updateRepositoryCache(queryClient, repo);
       void queryClient.invalidateQueries({
         queryKey: queryKeys.repos.status(repo.id),
       });
@@ -73,6 +77,31 @@ export function useStartIndexing() {
     onError: (error) => {
       toast.add({
         title: "Could not start indexing",
+        description: error.message,
+        type: "error",
+      });
+    },
+  });
+}
+
+export function useResetIndexing() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (repoId) => api.resetIndex(repoId),
+    onSuccess: (repo) => {
+      updateRepositoryCache(queryClient, repo);
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.repos.status(repo.id),
+      });
+      toast.add({
+        title: "Repository indexing reset successfully.",
+        type: "success",
+      });
+    },
+    onError: (error) => {
+      toast.add({
+        title: "Could not reset repository indexing",
         description: error.message,
         type: "error",
       });

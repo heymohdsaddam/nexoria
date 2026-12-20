@@ -299,6 +299,11 @@ export const api = {
       method: "POST",
     }),
 
+  resetIndex: (id) =>
+    apiRequest(`/api/repos/${encodeURIComponent(id)}/reset-index`, {
+      method: "POST",
+    }),
+
   indexStatus: (id) =>
     apiRequest(`/api/repos/${encodeURIComponent(id)}/status`),
 
@@ -319,4 +324,24 @@ export const api = {
 
   getMessages: (sessionId) =>
     apiRequest(`/api/chat/sessions/${encodeURIComponent(sessionId)}`),
+
+  deleteSession: (sessionId) =>
+    apiRequest(`/api/chat/sessions/${encodeURIComponent(sessionId)}`, {
+      method: "DELETE",
+    }),
+
+  sendMessage: (sessionId, content, signal) =>
+    fetch(getApiUrl(`/api/chat/sessions/${encodeURIComponent(sessionId)}/messages`), {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        Accept: "text/event-stream",
+        "Content-Type": "application/json",
+        ...(getCsrfToken()
+          ? { "X-XSRF-TOKEN": getCsrfToken() }
+          : {}),
+      },
+      body: JSON.stringify({ content }),
+      signal,
+    }),
 };

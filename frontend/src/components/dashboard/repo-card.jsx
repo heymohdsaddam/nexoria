@@ -13,17 +13,39 @@ import { IndexErrorAlert } from "@/components/dashboard/index-error-alert";
 import { LanguageBadge } from "@/components/dashboard/language-badge";
 import { IndexStatusBadge } from "@/components/dashboard/repo-status";
 import { LanguageIcon } from "@/components/icons/language-icon";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
-import { getRepoProgress, useStartIndexing } from "@/hooks/use-repo";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+  getRepoProgress,
+  useResetIndexing,
+  useStartIndexing,
+} from "@/hooks/use-repo";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 export function RepoCard({ repo }) {
   const navigate = useNavigate();
   const indexMutation = useStartIndexing();
+  const resetMutation = useResetIndexing();
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
   const isIndexing = repo.indexStatus === "INDEXING" || indexMutation.isPending;
   const isFailed = repo.indexStatus === "FAILED";
+  const isResetting = resetMutation.isPending;
   const progress = getRepoProgress(repo);
 
   function openChat() {
@@ -43,11 +65,11 @@ export function RepoCard({ repo }) {
   return (
     <article
       className={cn(
-        "surface-interactive theme-card-shadow group flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card",
+        "group flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card transition-colors duration-[180ms] hover:border-surface-border-strong hover:bg-surface-hover motion-reduce:transition-none",
         isFailed ? "border-destructive/30 bg-destructive/2" : "border-border",
       )}
     >
-      <div className="border-b border-border p-5">
+      <div className="p-4 pb-3">
         <div className="flex items-start justify-between gap-1.5">
           <div className="flex min-w-0 items-start gap-1.5">
             <LanguageBadge language={repo.language} showLabel={false} />
@@ -62,7 +84,7 @@ export function RepoCard({ repo }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 px-6 py-3">
+      <div className="flex flex-1 flex-col gap-2 px-4 py-3">
         {!isFailed && (
           <p className="line-clamp-2 min-h-10 text-sm text-muted-foreground">
             {repo.description || "No description provided."}
@@ -124,7 +146,7 @@ export function RepoCard({ repo }) {
         )}
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border p-4">
+      <div className="mt-auto flex items-center justify-between gap-2 px-4 pb-4 pt-1">
         {repo.htmlUrl ? (
           <Button
             variant="ghost"
@@ -142,34 +164,93 @@ export function RepoCard({ repo }) {
               <MessageSquare data-icon="inline-start" /> Chat
             </Button>
           )}
-          <Button
-            size="sm"
-            variant={isFailed ? "outline" : "default"}
-            className={cn(
-              isFailed &&
-                "border-destructive/30 text-destructive hover:bg-destructive/10",
-            )}
-            disabled={isIndexing}
-            onClick={handlePrimary}
-          >
-            {isIndexing ? (
-              <>
-                <Spinner data-icon="inline-start" /> Indexing
-              </>
-            ) : repo.indexStatus === "READY" ? (
-              <>
-                Open <ArrowRight data-icon="inline-end" />
-              </>
-            ) : isFailed ? (
-              <>
-                <RotateCcw data-icon="inline-start" /> Retry
-              </>
-            ) : (
-              <>
-                <Sparkles data-icon="inline-start" /> Index
-              </>
-            )}
-          </Button>
+          {isFailed ? (
+            <AlertDialog
+              open={resetDialogOpen}
+              onOpenChange={setResetDialogOpen}
+            >
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={isResetting}
+                      onClick={() => setResetDialogOpen(true)}
+                      aria-label={`Reset indexing for ${repo.fullName}`}
+                    >
+                      {isResetting ? (
+                        <>
+                          <Spinner data-icon="inline-start" /> Resetting
+                        </>
+                      ) : (
+                        <>
+                          <RotateCcw data-icon="inline-start" /> Reset
+                        </>
+                      )}
+                    </Button>
+                  }
+                />
+                <TooltipContent>
+                  Clears the failed indexing state without starting indexing again.
+                </TooltipContent>
+              </Tooltip>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    Reset repository indexing?
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will clear the failed indexing state and remove any
+                    incomplete embeddings. You can index this repository again
+                    whenever you are ready. Your repository and chat history
+                    will remain unchanged.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel disabled={isResetting}>
+                    Cancel
+                  </AlertDialogCancel>
+                  <Button
+                    disabled={isResetting}
+                    onClick={() =>
+                      resetMutation.mutate(repo.id, {
+                        onSuccess: () => setResetDialogOpen(false),
+                      })
+                    }
+                  >
+                    {isResetting ? (
+                      <>
+                        <Spinner data-icon="inline-start" /> Resetting…
+                      </>
+                    ) : (
+                      "Reset indexing"
+                    )}
+                  </Button>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          ) : (
+            <Button
+              size="sm"
+              disabled={isIndexing}
+              onClick={handlePrimary}
+            >
+              {isIndexing ? (
+                <>
+                  <Spinner data-icon="inline-start" /> Indexing
+                </>
+              ) : repo.indexStatus === "READY" ? (
+                <>
+                  Open <ArrowRight data-icon="inline-end" />
+                </>
+              ) : (
+                <>
+                  <Sparkles data-icon="inline-start" /> Index
+                </>
+              )}
+            </Button>
+          )}
         </div>
       </div>
     </article>
