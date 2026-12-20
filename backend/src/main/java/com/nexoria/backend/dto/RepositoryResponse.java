@@ -6,6 +6,7 @@ import com.nexoria.backend.entity.IndexStatus;
 import java.time.Instant;
 import java.util.UUID;
 
+
 public record RepositoryResponse(
     UUID id,
     Long githubRepoId,
@@ -23,5 +24,4 @@ public record RepositoryResponse(
     int filesTotal,
     int filesProcessed,
     String errorMessage) {
-
 }

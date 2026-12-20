@@ -134,7 +134,7 @@ function WorkspaceStatus({ statuses, readiness, isLoading }) {
                   Workspace readiness
                 </span>
 
-                <span className="text-sm font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+                <span className="text-sm font-semibold tabular-nums text-primary">
                   {readiness}%
                 </span>
               </div>
@@ -148,7 +148,7 @@ function WorkspaceStatus({ statuses, readiness, isLoading }) {
                 className="h-1.5 overflow-hidden rounded-full bg-muted"
               >
                 <div
-                  className="h-full rounded-full bg-emerald-500 transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                  className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none"
                   style={{ width: `${readiness}%` }}
                 />
               </div>
@@ -334,7 +334,7 @@ export function OverviewDashboard() {
       value: readyCount.toLocaleString(),
       hint: `${indexingCount} currently indexing`,
       icon: CheckCircle2,
-      iconClassName: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+      iconClassName: "bg-primary/10 text-primary",
     },
     {
       label: "Indexed chunks",
@@ -365,7 +365,7 @@ export function OverviewDashboard() {
       label: "Ready",
       value: readyCount,
       variant: "success",
-      dot: "bg-emerald-500",
+      dot: "bg-primary",
     },
     {
       label: "Indexing",
@@ -389,10 +389,9 @@ export function OverviewDashboard() {
 
   return (
     <div
-      className="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 pt-3 pb-4 scrollbar-gutter:stable md:gap-8 md:px-10 md:pt-10 lg:pb-[5dvh]"
+      className="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-4 [scrollbar-gutter:stable] md:gap-6 md:px-8 md:py-8"
       aria-busy={isLoading}
     >
-      {/* Desktop bottom padding reserves 5% of the viewport height. */}
       {/* Dashboard header */}
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
@@ -488,7 +487,7 @@ export function OverviewDashboard() {
                 }).map((_, index) => (
                   <Skeleton
                     key={index}
-                    className={`h-40 rounded-xl ${getRepoVisibility(index)}`}
+                    className={`h-40 rounded-lg ${getRepoVisibility(index)}`}
                   />
                 ))}
               </div>

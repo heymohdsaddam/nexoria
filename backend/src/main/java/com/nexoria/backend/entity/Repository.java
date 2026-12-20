@@ -142,6 +142,15 @@ public class Repository {
     this.errorMessage = message;
   }
 
+  public void resetIndexing() {
+    this.indexStatus = IndexStatus.PENDING;
+    this.indexedAt = null;
+    this.chunkCount = 0;
+    this.filesTotal = 0;
+    this.filesProcessed = 0;
+    this.errorMessage = null;
+  }
+
   // ==================== Validation ====================
 
   private void validateProgress() {

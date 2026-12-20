@@ -14,6 +14,8 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.*;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -27,9 +29,15 @@ public class SecurityConfig {
       HttpSecurity http,
       AuthenticationSuccessHandler oauth2SuccessHandler,
       AuthenticationFailureHandler oauth2FailureHandler) throws Exception {
+      CsrfTokenRequestAttributeHandler csrfHandler =
+          new CsrfTokenRequestAttributeHandler();
+      csrfHandler.setCsrfRequestAttributeName(null);
+
     http
         .cors(Customizer.withDefaults())
-        .csrf(AbstractHttpConfigurer::disable)
+          .csrf(csrf -> csrf
+              .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+              .csrfTokenRequestHandler(csrfHandler))
         .sessionManagement(session -> session
             .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
         .authorizeHttpRequests(auth -> auth

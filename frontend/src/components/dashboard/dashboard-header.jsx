@@ -49,7 +49,7 @@ export function DashboardHeader({
   isSyncing,
 }) {
   return (
-    <div className="surface-island shrink-0 mx-2 mt-2 p-3 md:mx-6 md:mt-6 md:px-6 md:py-4">
+    <header className="shrink-0 border-b border-border px-4 py-4 md:px-6 md:py-5">
       <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
@@ -118,6 +118,6 @@ export function DashboardHeader({
           </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

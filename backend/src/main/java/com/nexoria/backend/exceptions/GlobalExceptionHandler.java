@@ -5,6 +5,7 @@ import org.springframework.http.*;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -16,6 +17,17 @@ import java.time.Instant;
 @RestControllerAdvice
 public class GlobalExceptionHandler
     extends ResponseEntityExceptionHandler {
+
+  @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+  public ResponseEntity<ProblemDetail> handleTypeMismatch(
+      MethodArgumentTypeMismatchException ex) {
+
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+        HttpStatus.BAD_REQUEST,
+        "Invalid request parameter");
+    problem.setProperty("timestamp", Instant.now());
+    return ResponseEntity.badRequest().body(problem);
+  }
 
   @Override
   protected ResponseEntity<Object> handleMethodArgumentNotValid(

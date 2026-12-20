@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
 import { FolderGit2 } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { RepoCard } from "@/components/dashboard/repo-card";
@@ -57,19 +57,21 @@ export function RepoDashboard() {
       />
       <div
         data-slot="repository-scroll-area"
-        className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-4 scrollbar-gutter:stable md:p-6"
+        className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-4 [scrollbar-gutter:stable] md:px-6 md:py-5"
       >
         {reposQuery.isLoading && (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
-              <Skeleton key={index} className="h-64 rounded-2xl" />
+              <Skeleton key={index} className="h-64 rounded-lg" />
             ))}
           </div>
         )}
         {reposQuery.isError && (
           <Empty className="border border-dashed">
             <EmptyHeader>
-              <EmptyMedia variant="icon"><FolderGit2 /></EmptyMedia>
+              <EmptyMedia variant="icon">
+                <FolderGit2 />
+              </EmptyMedia>
               <EmptyTitle>Couldn’t load repositories</EmptyTitle>
               <EmptyDescription>{reposQuery.error.message}</EmptyDescription>
             </EmptyHeader>
@@ -79,15 +81,21 @@ export function RepoDashboard() {
         {reposQuery.isSuccess && filtered.length === 0 && (
           <Empty className="border border-dashed">
             <EmptyHeader>
-              <EmptyMedia variant="icon"><FolderGit2 /></EmptyMedia>
+              <EmptyMedia variant="icon">
+                <FolderGit2 />
+              </EmptyMedia>
               <EmptyTitle>No repositories match</EmptyTitle>
-              <EmptyDescription>Try clearing filters or syncing again.</EmptyDescription>
+              <EmptyDescription>
+                Try clearing filters or syncing again.
+              </EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}
         {reposQuery.isSuccess && filtered.length > 0 && (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((repo) => <RepoCard key={repo.id} repo={repo} />)}
+          <div className="grid mt-0 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {filtered.map((repo) => (
+              <RepoCard key={repo.id} repo={repo} />
+            ))}
           </div>
         )}
       </div>

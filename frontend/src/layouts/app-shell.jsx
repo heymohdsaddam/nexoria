@@ -17,13 +17,13 @@ import { dashboardNav } from "@/lib/dashboard-nav";
 
 function NavigationPanel({ user, onNavigate }) {
   return (
-    <div className="flex h-full min-h-0 flex-col gap-6 p-3 md:p-4">
+    <div className="flex h-full min-h-0 flex-col gap-5 px-3 py-4">
       {/* Brand identity */}
       <Link
         to="/"
         onClick={onNavigate}
         aria-label="Nexoria home"
-        className="focus-ring block rounded-xl px-1 py-1"
+        className="focus-ring block rounded-md px-1 py-1"
       >
         <BrandMark />
       </Link>
@@ -43,27 +43,22 @@ function NavigationPanel({ user, onNavigate }) {
               onClick={onNavigate}
               className={({ isActive }) =>
                 `focus-ring group relative flex min-h-11 items-center
-                gap-3 rounded-[10px] border px-3 py-2.5 text-sm
-                transition-[background-color,border-color,color,box-shadow,transform]
-                duration-200 ease-out
-                motion-safe:active:scale-[0.98]
+                gap-3 rounded-md border border-transparent px-3 py-2.5 text-sm
+                transition-colors duration-[180ms] ease-out
                 motion-reduce:transition-none
                 ${
                   isActive
                     ? `theme-nav-active
-                       border-primary/15
                        bg-sidebar-accent
                        font-semibold
                        text-sidebar-accent-foreground
-                       shadow-[0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.08)]`
-                    : `border-sidebar-border/60
-                       bg-sidebar-accent/15
+                       `
+                    : `bg-transparent
                        font-medium
                        text-muted-foreground
-                       hover:border-sidebar-border
                        hover:bg-sidebar-accent/70
                        hover:text-sidebar-accent-foreground
-                       hover:shadow-sm`
+                       `
                 }`
               }
             >
@@ -102,16 +97,9 @@ function NavigationPanel({ user, onNavigate }) {
 
       {/* Account and appearance controls */}
       <div className="mt-auto">
-        <div className="mb-3 h-px bg-sidebar-border/70" />
+        <div className="mb-3 h-px bg-sidebar-border" />
 
-        <div
-          className="flex items-center justify-between gap-2
-            rounded-xl border border-sidebar-border/60
-            bg-sidebar-accent/20 p-2
-            shadow-[0_1px_2px_rgba(0,0,0,0.03)]
-            transition-colors duration-200
-            motion-reduce:transition-none"
-        >
+        <div className="flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
             <UserProfileMenu user={user} showDetails />
           </div>
@@ -135,12 +123,12 @@ export default function AppShell() {
   };
 
   return (
-    <div className="nexoria-app-frame flex h-dvh min-h-0 gap-2 overflow-hidden p-2 text-foreground md:gap-3 md:p-3">
-      <aside className="nexoria-navigation-isolation surface-island hidden h-full min-h-0 w-64 shrink-0 bg-sidebar text-sidebar-foreground md:block">
+    <div className="nexoria-app-frame flex h-dvh min-h-0 overflow-hidden text-foreground">
+      <aside className="hidden h-full min-h-0 w-64 shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:block">
         <NavigationPanel {...panelProps} />
       </aside>
 
-      <div className="nexoria-main-shell surface-island flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border px-3 md:hidden">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger
@@ -156,7 +144,7 @@ export default function AppShell() {
             />
             <SheetContent
               side="left"
-              className="nexoria-navigation-isolation rounded-r-2xl border-r border-border bg-sidebar p-0"
+              className="border-r border-border bg-sidebar p-0"
             >
               <SheetTitle className="sr-only">Nexoria navigation</SheetTitle>
               <NavigationPanel {...panelProps} />

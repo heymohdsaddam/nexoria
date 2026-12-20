@@ -3,58 +3,60 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/code/dist/*.js";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   color-scheme: light;
-  --surface-canvas: #ccdcd5;
-  --surface-primary: #ffffff;
-  --surface-secondary: #eaf1ed;
-  --surface-recessed: #e4ede8;
+  --surface-canvas: #f2f0ed;
+  --surface-primary: #fcfaf8;
+  --surface-secondary: #f8f6f3;
+  --surface-recessed: #f2efea;
   --surface-elevated: #ffffff;
   --surface-floating: #ffffff;
-  --surface-hover: #f3f8f5;
-  --surface-active: #dfece8;
-  --surface-border: #b8ccc2;
-  --surface-border-subtle: #d7e3dc;
-  --surface-border-strong: #9fb9ac;
-  --surface-divider: #d7e3dc;
-  --app-frame-background: #f5f7f6;
+  --surface-hover: #f0ece7;
+  --surface-active: #eae1d8;
+  --surface-border: #e2dcd5;
+  --surface-border-subtle: #ebe6df;
+  --surface-border-strong: #cfc5bb;
+  --surface-divider: #e7e1da;
+  --app-frame-background: #f2f0ed;
 
   --background: var(--surface-canvas);
-  --foreground: #182c24;
+  --foreground: #262320;
 
   --card: var(--surface-primary);
   --card-foreground: var(--foreground);
   --popover: var(--surface-floating);
   --popover-foreground: var(--foreground);
 
-  --primary: #2f6f61;
+  --primary: #76513d;
   --primary-foreground: #ffffff;
-  --primary-hover: #25584e;
+  --primary-hover: #654433;
   --secondary: var(--surface-secondary);
-  --secondary-foreground: #34433f;
+  --secondary-foreground: #625a53;
   --muted: var(--surface-secondary);
-  --muted-foreground: #52695e;
+  --muted-foreground: #746d65;
   --muted-foreground-accessible: color-mix(in srgb, var(--muted-foreground), var(--foreground) 10%);
-  --accent: #dfece8;
-  --accent-foreground: #25584e;
+  --accent: #eae1d8;
+  --accent-foreground: #654433;
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
 
   --border: var(--surface-border);
   --input: var(--surface-border-strong);
-  --ring: #2f6f61;
+  --ring: #76513d;
 
-  --sidebar: #eef2f0;
-  --sidebar-foreground: #40504c;
-  --sidebar-primary: #2f6f61;
+  --sidebar: #f8f6f3;
+  --sidebar-foreground: #625a53;
+  --sidebar-primary: #76513d;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #dfece8;
-  --sidebar-accent-foreground: #25584e;
-  --sidebar-border: #dde5e1;
-  --sidebar-ring: #2f6f61;
+  --sidebar-accent: #eae1d8;
+  --sidebar-accent-foreground: #654433;
+  --sidebar-border: #e2dcd5;
+  --sidebar-ring: #76513d;
 
   --success: #15803d;
   --success-foreground: #ffffff;
@@ -69,10 +71,10 @@
   --chart-4: #b45309;
   --chart-5: #78716c;
 
-  --shadow-xs: 0 1px 2px rgb(18 44 32 / 5%);
-  --shadow-surface: 0 1px 2px rgb(18 44 32 / 5%), 0 4px 12px rgb(18 44 32 / 6%);
-  --shadow-surface-hover: 0 2px 5px rgb(18 44 32 / 7%), 0 6px 18px rgb(18 44 32 / 9%);
-  --shadow-floating: 0 8px 24px rgb(18 44 32 / 12%), 0 2px 6px rgb(18 44 32 / 5%);
+  --shadow-xs: 0 1px 2px rgb(55 45 38 / 4%);
+  --shadow-surface: 0 1px 2px rgb(55 45 38 / 4%), 0 5px 14px rgb(55 45 38 / 5%);
+  --shadow-surface-hover: 0 2px 5px rgb(55 45 38 / 6%), 0 8px 20px rgb(55 45 38 / 8%);
+  --shadow-floating: 0 10px 28px rgb(55 45 38 / 12%), 0 2px 7px rgb(55 45 38 / 5%);
   --shadow-card: var(--shadow-surface);
   --shadow-island: var(--shadow-surface);
   --shadow-hover: var(--shadow-surface-hover);
@@ -108,53 +110,53 @@
 
 .dark {
   color-scheme: dark;
-  --surface-canvas: #0a1311;
-  --surface-primary: #263b35;
-  --surface-secondary: #1b2d27;
-  --surface-recessed: #14241f;
-  --surface-elevated: #304940;
-  --surface-floating: #30453d;
-  --surface-hover: #304940;
-  --surface-active: #173731;
-  --surface-border: #405d51;
-  --surface-border-subtle: #344b42;
-  --surface-border-strong: #56786a;
-  --surface-divider: #344b42;
-  --app-frame-background: #0b1113;
+  --surface-canvas: #080c0e;
+  --surface-primary: #10171a;
+  --surface-secondary: #0d1316;
+  --surface-recessed: #0b1113;
+  --surface-elevated: #151e21;
+  --surface-floating: #151e21;
+  --surface-hover: #1c282b;
+  --surface-active: #15332f;
+  --surface-border: #263438;
+  --surface-border-subtle: #202e32;
+  --surface-border-strong: #344649;
+  --surface-divider: #263438;
+  --app-frame-background: #080c0e;
 
   --background: var(--surface-canvas);
-  --foreground: #eaf3ee;
+  --foreground: #e4ecec;
 
   --card: var(--surface-primary);
   --card-foreground: var(--foreground);
   --popover: var(--surface-floating);
   --popover-foreground: var(--foreground);
 
-  --primary: #66d4c1;
-  --primary-foreground: #092521;
-  --primary-hover: #84e0d0;
+  --primary: #5fd4c0;
+  --primary-foreground: #08201d;
+  --primary-hover: #78decf;
   --secondary: var(--surface-secondary);
-  --secondary-foreground: #cad8d5;
+  --secondary-foreground: #a4b3b5;
   --muted: var(--surface-secondary);
-  --muted-foreground: #b5c9be;
+  --muted-foreground: #849498;
   --muted-foreground-accessible: color-mix(in srgb, var(--muted-foreground), var(--foreground) 10%);
-  --accent: #173731;
-  --accent-foreground: #8de4d4;
+  --accent: #15332f;
+  --accent-foreground: #91dfd2;
   --destructive: #f87171;
   --destructive-foreground: #450a0a;
 
   --border: var(--surface-border);
   --input: var(--surface-border-strong);
-  --ring: #66d4c1;
+  --ring: #5fd4c0;
 
-  --sidebar: #0d1618;
-  --sidebar-foreground: #b9c8c5;
-  --sidebar-primary: #66d4c1;
-  --sidebar-primary-foreground: #092521;
-  --sidebar-accent: #173731;
-  --sidebar-accent-foreground: #8de4d4;
-  --sidebar-border: #243236;
-  --sidebar-ring: #66d4c1;
+  --sidebar: #0d1316;
+  --sidebar-foreground: #a4b3b5;
+  --sidebar-primary: #5fd4c0;
+  --sidebar-primary-foreground: #08201d;
+  --sidebar-accent: #15332f;
+  --sidebar-accent-foreground: #91dfd2;
+  --sidebar-border: #263438;
+  --sidebar-ring: #5fd4c0;
 
   --success: #34d399;
   --success-foreground: #042f2e;
@@ -300,12 +302,7 @@
     box-shadow: var(--shadow-island);
   }
 
-  .nexoria-main-shell {
-    --surface-radius: var(--nexoria-radius-main);
-  }
-
   .nexoria-main-content {
-    border-radius: 0 0 calc(var(--surface-radius) - 1px) calc(var(--surface-radius) - 1px);
     background-clip: padding-box;
   }
 
@@ -394,50 +391,13 @@
     background-image: none;
   }
 
-  @media (min-width: 48rem) {
-    .nexoria-main-content {
-      border-radius: calc(var(--surface-radius) - 1px);
-    }
-  }
-
   .nexoria-app-frame {
     background-color: var(--app-frame-background);
   }
 
-  .nexoria-navigation-isolation {
-    --background: #f5f7f6;
-    --foreground: #17201e;
-    --card: #ffffff;
-    --card-foreground: #17201e;
-    --popover: #ffffff;
-    --popover-foreground: #17201e;
-    --secondary: #e9efed;
-    --muted: #edf1ef;
-    --muted-foreground: #66736f;
-    --muted-foreground-accessible: #66736f;
-    --border: #dde5e1;
-    --input: #d3ddd8;
-    --shadow-card: 0 1px 2px rgb(23 32 30 / 4%), 0 6px 18px rgb(23 32 30 / 4%);
-    --shadow-island: 0 2px 10px rgb(23 32 30 / 5%);
-    --shadow-hover: 0 8px 24px rgb(47 111 97 / 10%);
-  }
-
-  .dark .nexoria-navigation-isolation {
-    --background: #0b1113;
-    --foreground: #e7efed;
-    --card: #11191b;
-    --card-foreground: #e7efed;
-    --popover: #152023;
-    --popover-foreground: #e7efed;
-    --secondary: #172426;
-    --muted: #142022;
-    --muted-foreground: #96aaa6;
-    --muted-foreground-accessible: #96aaa6;
-    --border: #243236;
-    --input: #2a3a3d;
-    --shadow-card: 0 4px 16px rgb(0 0 0 / 20%);
-    --shadow-island: 0 4px 16px rgb(0 0 0 / 16%);
-    --shadow-hover: 0 0 20px rgb(45 212 191 / 8%);
+  .nexoria-main-content [data-slot="card"] {
+    border-radius: var(--nexoria-radius-md);
+    box-shadow: none;
   }
 
   .nexoria-chat-sidebar {
